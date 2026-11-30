@@ -1,4 +1,4 @@
-# paper-dependency-map
+# visualization of a proof
 
 An interactive map of which results in a long mathematical proof depend on which, for readers who want to follow or check the argument one step at a time.
 
