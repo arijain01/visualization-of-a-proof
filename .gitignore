@@ -1,0 +1,5 @@
+node_modules/
+build/katex_inline.css
+*.tex
+__pycache__/
+.DS_Store
