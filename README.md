@@ -6,11 +6,11 @@ An interactive map of which results in a long mathematical proof depend on which
 
 In a long proof it is hard to keep track of what a theorem actually rests on: the key input may be a lemma forty pages earlier, a computation buried inside another proof, or a result cited from another paper. I wanted a page where every result is a tile, the dependencies are arrows, and each result has a short proof story next to it. I also wanted to learn how to use AI to build expositions that are visually easier to track and to verify.
 
-The map covers Chapter 3 of my PhD thesis, on the work of Kudla, Funke and Millson: theta series of signature (3,1), their Fourier coefficients, and integer-valued modular symbols. The full thesis is here: [LINK TO THESIS]. Only the third chapter is in this map.
+The map covers Chapter 3 of my PhD thesis, on the work of Kudla, Funke and Millson: theta series of signature (3,1), their Fourier coefficients, and integer-valued modular symbols. The full thesis is here: [[LINK TO THESIS]](https://www.math.mcgill.ca/darmon/theses/jain/arihant-thesis.pdf). Only the third chapter is in this map.
 
 ## Demo
 
-**Live page:** [LINK TO GITHUB PAGES]
+**Live page:** [[LINK TO GITHUB PAGES]](https://arijain01.github.io/visualization-of-a-proof/
 
 Or download `index.html` and open it in any browser. It is one self-contained file and works offline.
 
