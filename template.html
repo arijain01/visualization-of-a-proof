@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Theorem map: Kudla / Funke–Millson chapter</title>
+<style>
+:root{
+  --bg:#fafaf7; --panel:#fff; --ink:#1f2328; --mute:#5f6b7a; --line:#d9d9d1;
+  --edge:#8a8f98; --up:#2563eb; --down:#d97706; --warn:#fff4d6; --warnline:#e5b94a;
+  --thm:#ede9fe; --prop:#ccfbf1; --lemma:#dcfce7; --impl:#fef9c3; --ext:#eeeeea;
+  --s1:#3b82f6; --s2:#f59e0b; --s3:#10b981; --sx:#9ca3af;
+}
+@media (prefers-color-scheme: dark){
+  :root{--bg:#16181c; --panel:#1e2127; --ink:#e6e8eb; --mute:#a3abb6; --line:#363a42; --edge:#6b7280; --up:#60a5fa; --down:#fbbf24;
+   --warn:#3d3414; --warnline:#8a6d1c; --thm:#3b2f63; --prop:#134e4a; --lemma:#14532d; --impl:#4a4310; --ext:#2b2e33}
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+header{position:sticky;top:0;z-index:5;background:var(--panel);border-bottom:1px solid var(--line);padding:10px 16px;display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;justify-content:space-between}
+h1{font-size:17px;margin:0}
+.sub{color:var(--mute);font-size:13px}
+.ctl{display:flex;gap:8px;flex-wrap:wrap;align-items:center;font-size:14px}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:9px;overflow:hidden}
+.seg button{border:0;border-radius:0;padding:8px 14px}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--panel)}
+button{font:inherit;font-size:14px;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:9px;padding:8px 12px;cursor:pointer;min-height:40px}
+label.tg{display:flex;gap:6px;align-items:center;min-height:40px;cursor:pointer}
+label.tg input{width:18px;height:18px}
+main{padding:16px;max-width:1500px;margin:0 auto}
+.tag{display:inline-block;font-size:11.5px;letter-spacing:.04em;text-transform:uppercase;color:var(--mute);border:1px solid var(--line);border-radius:5px;padding:1px 6px;margin:0 5px 5px 0}
+.viewdesc{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap;margin:0 0 14px;font-size:15px}
+.viewdesc b{font-size:13px;text-transform:uppercase;letter-spacing:.05em;border:1px solid var(--ink);border-radius:6px;padding:1px 8px}
+.guide{background:var(--panel);border:1.5px solid var(--ink);border-radius:14px;padding:16px 20px 18px;margin:0 0 18px}
+.guide h2{font-size:19px;margin:0 0 4px}
+.guide .lead{color:var(--mute);margin:0 0 10px}
+.guide ol{margin:8px 0 0;padding:0;list-style:none;counter-reset:g}
+.guide ol li{counter-increment:g;position:relative;padding:8px 0 8px 40px}
+.guide ol li::before{content:counter(g);position:absolute;left:0;top:8px;width:28px;height:28px;border-radius:50%;background:var(--ink);color:var(--panel);font-size:14px;display:flex;align-items:center;justify-content:center}
+.guide .two{display:grid;grid-template-columns:1fr 1fr;gap:12px 24px;margin-top:12px}
+.guide .box{border:1px dashed var(--line);border-radius:10px;padding:10px 14px;font-size:14.5px}
+.guide .box b{display:block;margin-bottom:2px}
+.guide .row{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+.guide[hidden]{display:none}
+@media (max-width:700px){.guide .two{grid-template-columns:1fr}}
+/* tiles */
+.tile{display:block;width:100%;text-align:left;border:1.5px solid var(--line);border-radius:12px;padding:10px 12px 10px 16px;position:relative;color:var(--ink);cursor:pointer;min-height:64px}
+.tile::before{content:"";position:absolute;left:0;top:0;bottom:0;width:6px;border-radius:12px 0 0 12px;background:var(--sx)}
+.tile.s1::before{background:var(--s1)}.tile.s2::before{background:var(--s2)}.tile.s3::before{background:var(--s3)}
+.tile.thm{background:var(--thm)}.tile.prop{background:var(--prop)}.tile.lemma{background:var(--lemma)}.tile.impl{background:var(--impl)}.tile.ext{background:var(--ext)}
+.tile.impl,.tile.ext,.tile.cited{border-style:dashed;border-color:var(--mute)}
+.tile .k{display:block;font-size:11px;letter-spacing:.05em;text-transform:uppercase;color:var(--mute)}
+.tile .t{display:block;font-size:15.5px;font-weight:600;line-height:1.3;margin-top:2px}
+.tile .w{display:block;font-size:13px;color:var(--mute);margin-top:4px}
+.tile:hover,.tile:focus-visible{border-color:var(--ink);outline:none}
+.tile.up{border-color:var(--up);border-width:3px;border-style:solid}
+.tile.down{border-color:var(--down);border-width:3px;border-style:solid}
+.tile.dim{opacity:.18}
+/* focus view */
+.focus{display:grid;grid-template-columns:minmax(220px,1fr) minmax(0,2.3fr) minmax(220px,1fr);gap:26px;align-items:start}
+.col h3{font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--mute);margin:0 0 8px}
+.col .stack{display:flex;flex-direction:column;gap:10px}
+.col.needs h3::after{content:" →"}
+.col.uses h3::before{content:"→ "}
+.col .none{color:var(--mute);font-size:14px;border:1.5px dashed var(--line);border-radius:12px;padding:12px}
+.card{background:var(--panel);border:2px solid var(--ink);border-radius:16px;padding:18px 20px 22px}
+.card h2{font-size:23px;line-height:1.25;margin:0 0 8px}
+.plain{font-size:17px;margin:12px 0 8px}
+.tech{color:var(--mute);font-size:15px;border-left:3px solid var(--line);padding-left:12px;margin:8px 0}
+.card h4{font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--mute);margin:22px 0 8px}
+dl{margin:0}dt{font-weight:650;margin-top:10px}dd{margin:2px 0 0;color:var(--mute);font-size:15px}
+ol.steps{margin:0;padding:0;list-style:none;counter-reset:s}
+ol.steps li{counter-increment:s;position:relative;padding:12px 0 12px 40px;border-top:1px dashed var(--line)}
+ol.steps li:first-child{border-top:0}
+ol.steps li::before{content:counter(s);position:absolute;left:0;top:12px;width:28px;height:28px;border-radius:50%;background:var(--ink);color:var(--panel);font-size:14px;display:flex;align-items:center;justify-content:center}
+.sp{font-weight:600;font-size:16.5px}
+.chips{margin-top:6px;display:flex;flex-wrap:wrap;gap:6px}
+.chip{font-size:13.5px;border:1px solid var(--mute);border-radius:999px;padding:5px 12px;background:var(--bg);color:var(--ink);min-height:34px}
+.check{background:var(--warn);border:1px solid var(--warnline);border-radius:10px;padding:10px 14px;margin-top:22px;font-size:14.5px}
+.check ul{margin:6px 0 0;padding-left:18px}.check li{margin:4px 0}
+.where{display:flex;gap:14px;align-items:center;flex-wrap:wrap;margin:0 0 16px;color:var(--mute);font-size:14px}
+.mini{background:var(--panel);border:1px solid var(--line);border-radius:12px}
+.mini circle{cursor:pointer}
+.hint{color:var(--mute);font-size:14px}
+/* overview */
+.legend{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13px;color:var(--mute);margin:0 0 12px}
+.legend span{display:inline-flex;gap:6px;align-items:center}
+.sw{width:14px;height:14px;border-radius:4px;border:1.5px solid var(--mute);display:inline-block}
+#all{position:relative;overflow:auto;border:1px solid var(--line);border-radius:14px;background:var(--panel);padding:18px}
+#allgrid{position:relative;display:grid;grid-auto-flow:column;grid-auto-columns:minmax(230px,1fr);gap:70px;min-width:max-content;align-items:center}
+#allgrid .lcol{display:flex;flex-direction:column;gap:14px;z-index:1}
+#lines{position:absolute;left:0;top:0;pointer-events:none;z-index:0}
+.edge{fill:none;stroke:var(--edge);stroke-width:1.6}
+.edge.cites{stroke-dasharray:6 4}.edge.motivates{stroke-dasharray:2 5;stroke-linecap:round}
+.edge.up{stroke:var(--up);stroke-width:2.8}.edge.down{stroke:var(--down);stroke-width:2.8}.edge.dim{opacity:.1}
+@media (max-width:900px){
+  .focus{grid-template-columns:1fr;gap:14px}
+  .col.needs h3::after{content:" ↓"}
+  .col.uses h3::before{content:"↓ "}
+  .card h2{font-size:21px}
+  main{padding:12px}
+  .col .stack{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr))}
+}
+%%KATEX_CSS%%
+.katex{font-size:1.06em}.tech .katex,.sp .katex{font-size:1.02em}
+.katex-display{margin:.7em 0;overflow-x:auto;overflow-y:hidden;padding:2px 0;-webkit-overflow-scrolling:touch}
+</style>
+</head>
+<body>
+<header>
+  <div>
+    <h1>Theorem map: Kudla / Funke–Millson chapter</h1>
+    <div class="sub">A → B means B uses A. Tap any result to open it.</div>
+  </div>
+  <div class="ctl">
+    <span class="seg" role="group" aria-label="View"><button id="vAll" aria-pressed="false">All results</button><button id="vFocus" aria-pressed="true">Focus</button></span>
+    <button id="bHelp" aria-expanded="false">How to use</button>
+    <label class="tg"><input type="checkbox" id="fExt" checked> outside results</label>
+    <label class="tg"><input type="checkbox" id="fMot" checked> “motivates” links</label>
+  </div>
+</header>
+<main id="app"></main>
+<script>
+const G = %%GRAPH_JSON%%;
+const KNAME={thm:'Theorem',prop:'Proposition',lemma:'Lemma',impl:'Implicit result (proved inside the text)',ext:'Cited outside result'};
+const KSHORT={thm:'Theorem',prop:'Proposition',lemma:'Lemma',impl:'Implicit result',ext:'Cited'};
+const SNAME={'1':'§1 Symmetric space and theta series','2':'§2 Integration of theta series','3':'§3 Integer-valued modular symbols','ext':'outside the chapter'};
+const SCOLV={'1':'--s1','2':'--s2','3':'--s3','ext':'--sx'};
+const byid={};G.tiles.forEach(t=>{byid[t.id]=t;t.layer=Math.round(t.x/310)});
+const preds={},succs={};G.tiles.forEach(t=>{preds[t.id]=[];succs[t.id]=[]});
+G.edges.forEach(e=>{preds[e.t].push(e);succs[e.s].push(e)});
+const app=document.getElementById('app');
+function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;')}
+const showExt=()=>document.getElementById('fExt').checked, showMot=()=>document.getElementById('fMot').checked;
+const edgeOK=e=>!(byid[e.s].ext&&!showExt())&&!(e.type==='motivates'&&!showMot());
+function reach(s,map,key){const seen=new Set([s]),st=[s];while(st.length){const x=st.pop();map[x].forEach(e=>{if(!edgeOK(e))return;const y=e[key];if(!seen.has(y)){seen.add(y);st.push(y)}})}return seen}
+
+function tileHTML(id,sub,extra){
+  const t=byid[id];
+  return `<button class="tile ${t.kind} s${t.sec==='ext'?'x':t.sec}${t.cited?' cited':''}${extra||''}" data-go="${id}">
+   <span class="k">${KSHORT[t.kind]}${t.cited?' · cited':''}${t.line?' · line '+t.line:''}</span>
+   <span class="t">${esc(t.label)}</span>${sub?`<span class="w">${esc(sub)}</span>`:''}</button>`;
+}
+function relText(e){return (e.type==='cites'?'cited: ':e.type==='motivates'?'motivates: ':'')+e.why}
+
+/* ---------------- FOCUS VIEW ---------------- */
+function miniMap(id){
+  const xs=G.tiles.map(t=>t.layer),ys=G.tiles.map(t=>t.y),mxl=Math.max(...xs),my=Math.max(...ys);
+  const Wd=230,Ht=118,px=14,py=12,X=t=>px+(t.layer/mxl)*(Wd-2*px),Y=t=>py+(t.y/my)*(Ht-2*py);
+  const up=reach(id,preds,'s'),down=reach(id,succs,'t');
+  const lines=G.edges.filter(edgeOK).map(e=>{const a=byid[e.s],b=byid[e.t];
+    const on=(up.has(e.s)&&up.has(e.t))?'var(--up)':(down.has(e.s)&&down.has(e.t))?'var(--down)':'var(--line)';
+    return `<line x1="${X(a)}" y1="${Y(a)}" x2="${X(b)}" y2="${Y(b)}" stroke="${on}" stroke-width="${on==='var(--line)'?1:1.8}"/>`}).join('');
+  const dots=G.tiles.filter(t=>showExt()||!t.ext).map(t=>{
+    const c=t.id===id?'var(--ink)':up.has(t.id)?'var(--up)':down.has(t.id)?'var(--down)':'var(--mute)';
+    return `<g data-go="${t.id}"><title>${esc(t.label)}</title><circle cx="${X(t)}" cy="${Y(t)}" r="14" fill="transparent"/><circle cx="${X(t)}" cy="${Y(t)}" r="${t.id===id?6.5:4.5}" fill="${c}" ${t.ext?'fill-opacity=".6"':''}/></g>`}).join('');
+  return `<svg class="mini" width="${Wd}" height="${Ht}" viewBox="0 0 ${Wd} ${Ht}" role="img" aria-label="Mini map of all results">${lines}${dots}</svg>`;
+}
+function renderFocus(id){
+  const t=byid[id];
+  const need=preds[id].filter(edgeOK),used=succs[id].filter(edgeOK);
+  const defsH=t.defs.length?`<h4>Definitions used</h4><dl>${t.defs.map(d=>`<dt>${esc(G.defs[d].term)}</dt><dd>${G.defs[d].gloss}</dd>`).join('')}</dl>`:'';
+  const stepsH=t.steps.length?`<h4>How it is proved</h4><ol class="steps">${t.steps.map(s=>`<li><div class="sp">${s.plain}</div><div class="tech">${s.tech}</div>${s.uses.length?`<div class="chips">${s.uses.map(u=>`<button class="chip" data-go="${u}">${esc(byid[u].label)}</button>`).join('')}</div>`:''}</li>`).join('')}</ol>`:'';
+  const chk=t.checks.length?`<div class="check"><b>Worth re-checking in the text</b><ul>${t.checks.map(c=>`<li>${c}</li>`).join('')}</ul></div>`:'';
+  const up=reach(id,preds,'s').size-1,down=reach(id,succs,'t').size-1;
+  app.innerHTML=`<div class="where">${miniMap(id)}<div>${up} result${up===1?'':'s'} feed into this one; ${down} depend on it.<br><span class="hint">Blue = what it needs, orange = what uses it. Tap a dot to jump.</span></div></div>
+  <div class="focus">
+   <section class="col needs"><h3>Needs</h3><div class="stack">${need.length?need.map(e=>tileHTML(e.s,relText(e))).join(''):'<div class="none">Nothing else in this map. It is a starting point.</div>'}</div></section>
+   <article class="card">
+     <div><span class="tag">${KNAME[t.kind]}</span>${t.cited?'<span class="tag">stated, not proved here</span>':''}${t.line?`<span class="tag">line ${t.line}</span>`:''}<span class="tag">${SNAME[t.sec]}</span></div>
+     <h2>${esc(t.label)}</h2>
+     <p class="plain">${t.plain}</p><div class="tech">${t.tech}</div>
+     ${defsH}${stepsH}${chk}
+   </article>
+   <section class="col uses"><h3>Used by</h3><div class="stack">${used.length?used.map(e=>tileHTML(e.t,relText(e))).join(''):'<div class="none">Nothing further in this chapter.</div>'}</div></section>
+  </div>`;
+}
+
+/* ---------------- ALL-RESULTS VIEW ---------------- */
+let allId=null;
+function renderAll(){
+  const layers={};G.tiles.filter(t=>showExt()||!t.ext).forEach(t=>(layers[t.layer]=layers[t.layer]||[]).push(t));
+  const cols=Object.keys(layers).sort((a,b)=>a-b).map(k=>`<div class="lcol">${layers[k].sort((a,b)=>a.y-b.y).map(t=>tileHTML(t.id)).join('')}</div>`).join('');
+  app.innerHTML=`<div class="legend">
+    ${['thm','prop','lemma','impl','ext'].map(k=>`<span><i class="sw" style="background:var(--${k});${k==='impl'||k==='ext'?'border-style:dashed':''}"></i>${KNAME[k]}</span>`).join('')}
+    ${['1','2','3'].map(k=>`<span><i class="sw" style="background:var(${SCOLV[k]})"></i>${SNAME[k]}</span>`).join('')}</div>
+   <p class="hint">Scroll sideways or pinch to zoom. Tap a result to open it. On a mouse, hover to light up what it needs (blue) and what uses it (orange).</p>
+   <div id="all"><div id="allgrid">${cols}</div><svg id="lines"></svg></div>`;
+  requestAnimationFrame(drawLines);
+}
+function drawLines(){
+  const box=document.getElementById('all');if(!box)return;
+  const svg=document.getElementById('lines'),grid=document.getElementById('allgrid');
+  const w=Math.max(grid.scrollWidth+36,box.scrollWidth),h=Math.max(grid.scrollHeight+36,box.scrollHeight);
+  svg.setAttribute('width',w);svg.setAttribute('height',h);svg.setAttribute('viewBox',`0 0 ${w} ${h}`);
+  const br=box.getBoundingClientRect();
+  const pos=id=>{const n=box.querySelector(`.tile[data-go="${id}"]`);if(!n)return null;const r=n.getBoundingClientRect();
+    return {l:r.left-br.left+box.scrollLeft,r:r.right-br.left+box.scrollLeft,m:r.top-br.top+box.scrollTop+r.height/2}};
+  let html='';
+  G.edges.filter(edgeOK).forEach(e=>{const a=pos(e.s),b=pos(e.t);if(!a||!b)return;
+    const x1=a.r,y1=a.m,x2=b.l,y2=b.m,dx=Math.max(30,(x2-x1)*.5);
+    html+=`<path class="edge ${e.type}" data-s="${e.s}" data-t="${e.t}" d="M${x1},${y1} C${x1+dx},${y1} ${x2-dx},${y2} ${x2},${y2}"/>`});
+  svg.innerHTML=html;
+}
+function hoverAll(id){
+  const box=document.getElementById('all');if(!box)return;
+  const tiles=box.querySelectorAll('.tile'),paths=box.querySelectorAll('.edge');
+  tiles.forEach(n=>n.classList.remove('up','down','dim'));paths.forEach(p=>p.classList.remove('up','down','dim'));
+  if(!id)return;
+  const up=reach(id,preds,'s'),down=reach(id,succs,'t');
+  tiles.forEach(n=>{const i=n.dataset.go;if(i===id)return;n.classList.add(up.has(i)?'up':down.has(i)?'down':'dim')});
+  paths.forEach(p=>{const s=p.dataset.s,t=p.dataset.t;
+    p.classList.add(up.has(s)&&up.has(t)?'up':down.has(s)&&down.has(t)?'down':'dim')});
+}
+
+/* ---------------- routing ---------------- */
+let view='focus',cur='thmInv';
+let guideOpen=true;
+try{if(localStorage.getItem('guideSeen')==='1')guideOpen=false}catch(e){}
+function setPressed(){document.getElementById('vFocus').setAttribute('aria-pressed',view==='focus');document.getElementById('vAll').setAttribute('aria-pressed',view==='all');document.getElementById('bHelp').setAttribute('aria-expanded',guideOpen)}
+const DESC={
+ focus:['Focus','Read one result at a time: what it needs, how it is proved step by step, and what uses it. Best for understanding.'],
+ all:['All results','The whole chapter on one canvas, with arrows showing which result uses which. Best for seeing how the pieces fit together. Tap any tile to read it.']};
+function guideHTML(){
+  return `<section class="guide" id="guide" ${guideOpen?'':'hidden'}>
+   <h2>Quick start: a two-minute run-through</h2>
+   <p class="lead">Each tile is one result from the chapter. You do not need to read the whole map. Pick a result, learn what it rests on, and follow the arrows back. Example: <i>“Why is the final theorem true?”</i></p>
+   <ol>
+    <li><b>Start at the punchline.</b> The page opens on <i>Theorem: invariant integer modular symbol Z</i>, the chapter’s end goal. Read only the large paragraph under the title. Skip the grey statement and the lists for now.</li>
+    <li><b>Look left, under “Needs”.</b> These are the results it is built on. Tap <i>Lemma: proper length kills the zeta term</i>.</li>
+    <li><b>Read its proof story.</b> Under “How it is proved”, each step has a bold plain-language line and a grey technical line. Read the bold lines first. Come back to the grey ones when you want precision.</li>
+    <li><b>Follow a chip.</b> The rounded buttons under a step name the results that step uses. Tap one to jump straight there.</li>
+    <li><b>Go back.</b> Your browser’s Back button returns to the previous result, so you can explore freely and retrace.</li>
+    <li><b>Lost?</b> Switch to <i>All results</i> to see the whole map, then tap any tile to continue from there.</li>
+   </ol>
+   <div class="two">
+    <div class="box"><b>Reading the tiles</b>Coloured stripe = which section of the chapter. Solid border = a stated theorem, proposition or lemma. Dashed border = a result the chapter proves inside another proof, or cites from elsewhere.</div>
+    <div class="box"><b>Yellow boxes</b>“Worth re-checking” marks places where the text looked inconsistent to me. Treat them as questions to verify, not as established errors.</div>
+    <div class="box"><b>The small map (Focus view)</b>Each dot is a result. The black dot is where you are, blue dots are what it needs, orange dots are what uses it. Tap a dot to jump.</div>
+    <div class="box"><b>Filters</b>“Outside results” hides cited theorems from other papers. “Motivates links” hides the dotted arrows that give context but are not used in a proof.</div>
+   </div>
+   <div class="row"><button id="bGuideClose">Got it, hide this</button></div>
+  </section>`;
+}
+function chrome(){
+  const d=DESC[view];
+  return guideHTML()+`<div class="viewdesc"><b>${d[0]}</b><span>${d[1]}</span></div>`;
+}
+function render(){
+  setPressed();
+  if(view==='all')renderAll();else renderFocus(cur);
+  app.insertAdjacentHTML('afterbegin',chrome());
+  if(view==='all')requestAnimationFrame(drawLines);
+}
+function setGuide(open){
+  guideOpen=open;const g=document.getElementById('guide');if(g)g.hidden=!open;setPressed();
+  if(!open){try{localStorage.setItem('guideSeen','1')}catch(e){}}
+  if(view==='all')requestAnimationFrame(drawLines);
+}
+document.getElementById('bHelp').addEventListener('click',()=>{setGuide(!guideOpen);if(guideOpen)window.scrollTo(0,0)});
+document.addEventListener('click',ev=>{if(ev.target.id==='bGuideClose')setGuide(false)});
+function route(){
+  const h=location.hash.replace('#','');
+  if(h==='all'){view='all'}
+  else{view='focus';if(byid[h])cur=h}
+  render();window.scrollTo(0,0);
+}
+function go(id){location.hash=id}
+document.addEventListener('click',ev=>{
+  const g=ev.target.closest('[data-go]');
+  if(g){ev.preventDefault();go(g.dataset.go)}
+});
+document.addEventListener('mouseover',ev=>{if(view!=='all')return;const t=ev.target.closest('.tile');hoverAll(t?t.dataset.go:null)});
+document.getElementById('vFocus').addEventListener('click',()=>{location.hash=cur});
+document.getElementById('vAll').addEventListener('click',()=>{location.hash='all'});
+document.getElementById('fExt').addEventListener('change',render);
+document.getElementById('fMot').addEventListener('change',render);
+window.addEventListener('hashchange',route);
+window.addEventListener('resize',()=>{if(view==='all')drawLines()});
+if(window.ResizeObserver)new ResizeObserver(()=>{if(view==='all')drawLines()}).observe(document.body);
+route();
+</script>
+</body>
+</html>

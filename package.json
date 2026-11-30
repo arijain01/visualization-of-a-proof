@@ -1,0 +1,8 @@
+{
+  "name": "paper-dependency-map",
+  "private": true,
+  "description": "Build-time dependency only: KaTeX renders the LaTeX before the page is shipped.",
+  "devDependencies": {
+    "katex": "0.16.47"
+  }
+}
